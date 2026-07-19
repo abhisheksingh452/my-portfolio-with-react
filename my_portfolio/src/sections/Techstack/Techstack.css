@@ -1,0 +1,39 @@
+.marquee {
+  overflow: hidden;
+  width: 100%;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  animation: marquee 24s linear infinite;
+}
+
+.tech-pill {
+  padding: 12px 22px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.04);
+  backdrop-filter: blur(18px);
+  color: white;
+  white-space: nowrap;
+  font-size: 14px;
+  transition: .35s;
+}
+
+.tech-pill:hover {
+  border-color: rgba(212,163,115,.8);
+  background: rgba(212,163,115,.12);
+  transform: translateY(-4px);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0%);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
