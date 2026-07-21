@@ -7,6 +7,7 @@ const Button = forwardRef(
       children,
       variant = "primary",
       className = "",
+      as = "button",
       ...props
     },
     forwardedRef
@@ -15,13 +16,18 @@ const Button = forwardRef(
 
     const ref = forwardedRef || magneticRef;
 
+    const Component = as;
+
     return (
-      <button
+      <Component
         ref={ref}
         {...props}
         className={`
           group
           relative
+          inline-flex
+          items-center
+          justify-center
           overflow-hidden
           rounded-full
           px-7
@@ -73,7 +79,7 @@ const Button = forwardRef(
         <span className="relative z-10">
           {children}
         </span>
-      </button>
+      </Component>
     );
   }
 );

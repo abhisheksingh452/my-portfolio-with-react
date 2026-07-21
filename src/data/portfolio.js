@@ -8,9 +8,9 @@ const portfolio = {
   resume: "/resume.pdf",
 
   social: {
-    github: "https://github.com/yourusername",
-    linkedin: "https://linkedin.com/in/yourusername",
-    email: "yourmail@gmail.com",
+    github: "https://github.com/abhisheksingh452",
+    linkedin: "https://www.linkedin.com/in/abhishek-kumar-singh-90589a328/",
+    email: "abhisheksingh75775@gmail.com",
   },
 };
 

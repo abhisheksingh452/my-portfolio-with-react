@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu } from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import gsap from "gsap";
 
 const navItems = [
@@ -74,9 +75,19 @@ const Navbar = () => {
       window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const scrollToContact = (e) => {
+    e.preventDefault();
+
+    document
+      .getElementById("contact")
+      ?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+  };
+
   return (
     <header className="fixed left-0 top-0 z-50 w-full">
-
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
 
         {/* Logo */}
@@ -106,7 +117,7 @@ const Navbar = () => {
             backdrop-blur-xl
           "
         >
-          {/* Sliding Indicator */}
+          {/* Active Indicator */}
 
           <div
             ref={indicatorRef}
@@ -116,9 +127,9 @@ const Navbar = () => {
               top-2
               h-[calc(100%-16px)]
               rounded-full
-              bg-[#D4A373]/10
               border
               border-[#D4A373]/20
+              bg-[#D4A373]/10
             "
           />
 
@@ -152,27 +163,89 @@ const Navbar = () => {
           })}
         </nav>
 
-        {/* Resume */}
+        {/* Right Side */}
 
-        <button
-          className="
-            hidden
-            rounded-full
-            border
-            border-[#D4A373]/30
-            bg-[#D4A373]/10
-            px-6
-            py-3
-            text-[#D4A373]
-            transition-all
-            duration-300
-            hover:bg-[#D4A373]
-            hover:text-black
-            md:block
-          "
-        >
-          Resume
-        </button>
+        <div className="hidden md:flex items-center gap-4">
+
+          {/* GitHub */}
+
+          <a
+            href="https://github.com/abhisheksingh452"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="
+              flex
+              h-12
+              w-12
+              items-center
+              justify-center
+              rounded-full
+              border
+              border-white/10
+              bg-white/5
+              text-zinc-300
+              backdrop-blur-xl
+              transition-all
+              duration-300
+              hover:border-[#D4A373]/40
+              hover:bg-[#D4A373]/10
+              hover:text-[#D4A373]
+            "
+          >
+            <FaGithub size={18} />
+          </a>
+
+          {/* LinkedIn */}
+
+          <a
+            href="https://www.linkedin.com/in/abhishek-kumar-singh-90589a328/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="
+              flex
+              h-12
+              w-12
+              items-center
+              justify-center
+              rounded-full
+              border
+              border-white/10
+              bg-white/5
+              text-zinc-300
+              backdrop-blur-xl
+              transition-all
+              duration-300
+              hover:border-[#D4A373]/40
+              hover:bg-[#D4A373]/10
+              hover:text-[#D4A373]
+            "
+          >
+            <FaLinkedinIn size={18} />
+          </a>
+
+          {/* Let's Talk */}
+
+          <a
+            href="#contact"
+            onClick={scrollToContact}
+            className="
+              rounded-full
+              border
+              border-[#D4A373]/30
+              bg-[#D4A373]/10
+              px-6
+              py-3
+              text-[#D4A373]
+              transition-all
+              duration-300
+              hover:bg-[#D4A373]
+              hover:text-black
+            "
+          >
+            Let's Talk
+          </a>
+
+        </div>
 
         {/* Mobile */}
 
@@ -194,7 +267,6 @@ const Navbar = () => {
         </button>
 
       </div>
-
     </header>
   );
 };

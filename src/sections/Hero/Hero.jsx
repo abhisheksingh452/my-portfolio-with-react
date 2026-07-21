@@ -3,10 +3,8 @@ import gsap from "gsap";
 
 import Container from "../../components/Container";
 import BackgroundGrid from "./BackgroundGrid";
-import FloatingBlobs from "./FloatingBlobs";
 import HeroContent from "./HeroContent";
 import LiquidPanel from "./LiquidPanel";
-import Navbar from "../Navbar/Navbar";
 
 const Hero = () => {
   const heroRef = useRef(null);
@@ -49,16 +47,10 @@ const Hero = () => {
     <section
       ref={heroRef}
       id="hero"
-      className="relative min-h-screen overflow-hidden bg-[#09090B]"
+      className="relative overflow-hidden bg-[#09090B]"
     >
-      {/* Navbar */}
-      <Navbar />
-
       {/* Background */}
       <BackgroundGrid />
-
-      {/* Remove if you don't want the old bubbles */}
-      {/* <FloatingBlobs /> */}
 
       {/* Main Glow */}
       <div
@@ -85,7 +77,8 @@ const Hero = () => {
             min-h-screen
             items-center
             gap-20
-            pt-28
+            pt-40
+            pb-20
             lg:grid-cols-[1.05fr_.95fr]
           "
         >

@@ -30,6 +30,14 @@ const HeroContent = () => {
     return () => ctx.revert();
   }, []);
 
+  // Smooth Scroll to Projects
+  const scrollToProjects = () => {
+    document.getElementById("projects")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   return (
     <div
       ref={container}
@@ -95,9 +103,16 @@ const HeroContent = () => {
         ref={buttons}
         className="mt-10 flex flex-wrap gap-4"
       >
-        <Button>View Projects</Button>
+        <Button onClick={scrollToProjects}>
+          View Projects
+        </Button>
 
-        <Button variant="secondary">
+        <Button
+          as="a"
+          href="/resume/Abhishek_Singh_Resume.pdf"
+          download
+          variant="secondary"
+        >
           Download Resume
         </Button>
       </div>

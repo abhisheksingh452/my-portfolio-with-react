@@ -12,53 +12,45 @@ import Navbar from "./sections/Navbar/Navbar";
 import Footer from "./sections/Footer/Footer";
 
 import SmoothScroll from "./components/SmoothScroll";
-import Loader from "./components/Loader/Loader";
-// import Aurora from "./components/Background/Aurora";
+import Intro from "./components/Intro/Intro";
+import AnimatedParticles from "./components/Background/AnimatedParticles";
 
 function App() {
-  const [loading, setLoading] = useState(true);
+  const [showIntro, setShowIntro] = useState(true);
 
-  // Show only the loader first
-  if (loading) {
+  // Show only Intro first
+  if (showIntro) {
     return (
-      <Loader
-        onComplete={() => setLoading(false)}
+      <Intro
+        onComplete={() => setShowIntro(false)}
       />
     );
   }
 
-  // Render portfolio after loader completes
   return (
-    <>
-      {/* Animated Background */}
-      {/* <Aurora /> */}
+    <SmoothScroll>
+      <main className="relative overflow-x-hidden bg-[#09090B] text-white">
+        {/* Navbar */}
+        <Navbar />
 
-      <SmoothScroll>
-        <main className="relative overflow-x-hidden bg-[#09090B] text-white">
+        {/* Hero */}
+        <Hero />
 
-          <Navbar />
-
-          <Hero />
+        {/* Remaining Sections */}
+        <div className="relative overflow-hidden">
+          <AnimatedParticles />
 
           <TechStack />
-
           <About />
-
           <Skills />
-
           <Projects />
-
           <Experience />
-
           <Certifications />
-
           <Contact />
-
           <Footer />
-
-        </main>
-      </SmoothScroll>
-    </>
+        </div>
+      </main>
+    </SmoothScroll>
   );
 }
 

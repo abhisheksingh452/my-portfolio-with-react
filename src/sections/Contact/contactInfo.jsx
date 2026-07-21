@@ -21,17 +21,17 @@ const ContactInfo = () => {
           </p>
 
           <p className="mt-2 text-lg text-white">
-            yourmail@gmail.com
+            abhisheksingh75775@gmail.com
           </p>
         </div>
 
         <div>
           <p className="text-sm uppercase tracking-[0.25em] text-[#D4A373]">
-            GitHub
+            L
           </p>
 
           <p className="mt-2 text-lg text-white">
-            github.com/yourusername
+            https://github.com/abhisheksingh452
           </p>
         </div>
 
